@@ -38,12 +38,13 @@ class MachineController {
         if (page < 0 || page > 100_000) {
             throw invalid("invalid_page");
         }
-        return jdbc.sql("select " + COLUMNS + """
+        return jdbc.sql("""
+                select %s
                 from machine
                 where (:status = '' or status = :status)
                   and strpos(lower(concat_ws(' ', code, brand, model, serial_number)), lower(:search)) > 0
                 order by id desc limit 50 offset :offset
-                """).param("search", search.strip()).param("status", status == null ? "" : status.name())
+                """.formatted(COLUMNS)).param("search", search.strip()).param("status", status == null ? "" : status.name())
                 .param("offset", page * 50).query(Machine.class).list();
     }
 

@@ -67,6 +67,12 @@ class OwnerWorkspaceTest {
                 """, "application/json", true);
         assertThat(machine.statusCode()).isEqualTo(201);
         long machineId = JsonPath.<Number>read(machine.body(), "$.id").longValue();
+        var inventory = browser.get("/machines?search=&status=&page=0");
+        assertThat(inventory.statusCode()).as("Inventory list response").isEqualTo(200);
+        assertThat(JsonPath.<Number>read(inventory.body(), "$[0].id").longValue()).isEqualTo(machineId);
+        var available = browser.get("/machines?search=Test-1&status=AVAILABLE&page=0");
+        assertThat(available.statusCode()).isEqualTo(200);
+        assertThat(JsonPath.<List<?>>read(available.body(), "$")).hasSize(1);
         LocalDate today = LocalDate.now(ZoneId.of("Asia/Kolkata"));
         String agreement = """
                 {"customerId":%d,"machineId":%d,"installationDate":"%s","startDate":"%s","monthlyRent":500,
