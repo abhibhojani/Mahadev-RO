@@ -61,7 +61,7 @@ function Login({ onLogin, passwordChanged }) {
     <main className="login-wrap">
       <form className="login-card" onSubmit={submit}>
         <div className="brand-mark"><Droplets aria-hidden="true" /></div>
-        <h1>AquaRent</h1>
+        <h1>Mahadev RO</h1>
         <p>{t('ownerLogin')}</p>
         <LanguagePicker />
         {passwordChanged && <p role="status">{t('passwordChanged')}</p>}
@@ -182,7 +182,7 @@ function Shell({ owner, onLogout, onPasswordChanged }) {
   const { t } = useTranslation()
   const [revision, revise] = useState(0)
   const profile = useRecords('/settings', revision)
-  const businessName = profile.data?.businessName || 'AquaRent'
+  const businessName = profile.data?.businessName || 'Mahadev RO'
   useEffect(() => {
     const refresh = () => revise((value) => value + 1)
     window.addEventListener('aquarent-settings-saved', refresh)

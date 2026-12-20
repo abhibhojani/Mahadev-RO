@@ -12,8 +12,8 @@ export default defineConfig({
       injectRegister: false,
       workbox: { navigateFallbackDenylist: [/^\/api\//] },
       manifest: {
-        name: 'AquaRent',
-        short_name: 'AquaRent',
+        name: 'Mahadev RO',
+        short_name: 'Mahadev RO',
         description: 'RO rental business management',
         theme_color: '#2563EB',
         background_color: '#F0F7FF',

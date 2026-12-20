@@ -46,7 +46,7 @@ const labels = {
   service_closed: ['This service record is closed.', 'આ સર્વિસ નોંધ બંધ છે.'],
   offlineNotice: ['Offline. Payment and service drafts sync when your connection returns.', 'ઇન્ટરનેટ બંધ છે. જોડાણ ફરી થતાં ચુકવણી અને સર્વિસ નોંધ મોકલાશે.'],
   offlineSignIn: ['You are offline. Reconnect to sign in.', 'ઇન્ટરનેટ બંધ છે. સાઇન ઇન કરવા ફરી જોડાઓ.'],
-  installApp: ['Install AquaRent', 'AquaRent ઇન્સ્ટોલ કરો'],
+  installApp: ['Install Mahadev RO', 'Mahadev RO ઇન્સ્ટોલ કરો'],
   updateApp: ['Apply available update', 'ઉપલબ્ધ અપડેટ લાગુ કરો'],
   queuedOperations_one: ['{{count}} queued operation', '{{count}} બાકી નોંધ'],
   queuedOperations_other: ['{{count}} queued operations', '{{count}} બાકી નોંધ'],
@@ -78,8 +78,8 @@ const labels = {
   invalid_attachment: ['Use a supported file up to 5 MB.', '૫ MB સુધીની સમર્થિત ફાઇલ પસંદ કરો.'],
   image_too_large: ['Choose a smaller image.', 'નાનું ચિત્ર પસંદ કરો.'],
   installHelp: ['Install on your phone', 'ફોનમાં ઇન્સ્ટોલ કરો'],
-  installInstructions: ['On Android, use Install AquaRent or your browser menu. On iPhone, open Safari, choose Share, then Add to Home Screen.',
-    'એન્ડ્રોઇડ પર Install AquaRent અથવા બ્રાઉઝરનું મેનૂ વાપરો. આઇફોન પર Safari માં Share પછી Add to Home Screen પસંદ કરો.'],
+  installInstructions: ['On Android, use Install Mahadev RO or your browser menu. On iPhone, open Safari, choose Share, then Add to Home Screen.',
+    'એન્ડ્રોઇડ પર Install Mahadev RO અથવા બ્રાઉઝરનું મેનૂ વાપરો. આઇફોન પર Safari માં Share પછી Add to Home Screen પસંદ કરો.'],
   qrLabel: ['QR label', 'QR લેબલ'], printLabel: ['Print QR label', 'QR લેબલ છાપો'],
   confirmService: ['Complete the service and deduct these parts from stock?', 'સર્વિસ પૂર્ણ કરીને વપરાયેલા પાર્ટ્સ જથ્થામાંથી ઘટાડવા છે?']
 }
