@@ -182,7 +182,8 @@ function Shell({ owner, onLogout, onPasswordChanged }) {
   const { t } = useTranslation()
   const [revision, revise] = useState(0)
   const profile = useRecords('/settings', revision)
-  const businessName = profile.data?.businessName || 'Mahadev RO'
+  const savedBusinessName = profile.data?.businessName
+  const businessName = !savedBusinessName || savedBusinessName === 'AquaRent' ? 'Mahadev RO' : savedBusinessName
   useEffect(() => {
     const refresh = () => revise((value) => value + 1)
     window.addEventListener('aquarent-settings-saved', refresh)

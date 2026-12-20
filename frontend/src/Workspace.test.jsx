@@ -50,6 +50,8 @@ describe('owner workspace', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Log in' }))
     await waitFor(() => expect(fixture.login).toHaveBeenCalledWith({ username: 'fixture-owner', password: 'fixture-password' }))
     expect(await screen.findByRole('heading', { name: 'Dashboard' })).toBeTruthy()
+    await waitFor(() => expect(fixture.get).toHaveBeenCalledWith('/settings', expect.anything()))
+    expect(screen.queryByText('AquaRent')).toBeNull()
     const mobile = screen.getByRole('navigation', { hidden: true })
     expect(mobile.textContent).toContain('Home')
     expect(mobile.textContent).toContain('Payments')
