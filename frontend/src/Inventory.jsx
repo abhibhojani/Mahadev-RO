@@ -11,8 +11,14 @@ export function Inventory() {
   const { t } = useTranslation()
   const [filter, setFilter] = useState({ search: '', status: '', page: 0 })
   const machines = useRecords(`/machines?${new URLSearchParams(filter)}`)
+  const summary = useRecords('/dashboard/summary')
   return <>
     <Heading title={t('machines')} to="/machines/new" action={t('addMachine')} />
+    <section className="panel record-section" aria-labelledby="inventory-total">
+      <h2 id="inventory-total">{t('totalMachines')}</h2>
+      <LoadState resource={summary} />
+      {summary.data?.totalMachines != null && <strong className="text-2xl">{summary.data.totalMachines}</strong>}
+    </section>
     <form className="workspace-form inline-filter" onSubmit={(event) => setFilter({ ...formValues(event), page: 0 })}>
       <Field name="search" type="search" maxLength={120} />
       <Select name="status" options={[...machineStatuses, 'RENTED']} />

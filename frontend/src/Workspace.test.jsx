@@ -6,6 +6,7 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import i18n from './i18n.js'
 import App from './App.jsx'
 import { BillDetail, NewPayment } from './Finance.jsx'
+import { Inventory } from './Inventory.jsx'
 
 const fixture = vi.hoisted(() => ({ get: vi.fn(), me: vi.fn(), login: vi.fn(), list: vi.fn(), queue: vi.fn() }))
 
@@ -112,4 +113,13 @@ test('invoice preview shows earlier dues separately from the new charges', async
   expect(await screen.findByRole('heading', { name: 'Invoice INV-FIXTURE' })).toBeTruthy()
   expect(screen.getByText('Earlier dues at issue').nextElementSibling.textContent).toBe('₹400.00')
   expect(screen.getByText('Total charges').nextElementSibling.textContent).toBe('₹500.00')
+})
+
+test('inventory shows the database total even when the current page has fewer machines', async () => {
+  fixture.get.mockImplementation(async (path) => path === '/dashboard/summary'
+    ? { data: { totalMachines: 73 } }
+    : { data: [{ id: 1, brand: 'Fixture', model: 'RO', code: 'RO-0001', status: 'AVAILABLE' }] })
+  open('/machines', <Inventory />)
+  expect(await screen.findByText('73')).toBeTruthy()
+  expect(screen.getByRole('heading', { name: 'Total RO machines' })).toBeTruthy()
 })
