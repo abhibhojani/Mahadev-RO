@@ -219,6 +219,10 @@ class OwnerWorkspaceTest {
         String expenses = browser.get("/expenses").body();
         assertAmount(expenses, "$[0].amount", "120.00");
         assertAmount(expenses, "$[1].amount", "250.00");
+        String totals = browser.get("/dashboard/summary").body();
+        assertAmount(totals, "$.lifetimeCollected", "900.00");
+        assertAmount(totals, "$.lifetimeCosts", "370.00");
+        assertAmount(totals, "$.lifetimeProfit", "530.00");
         var report = browser.get("/reports/EXPENSES");
         assertThat(report.statusCode()).as("Report response: %s", report.body()).isEqualTo(200);
         assertThat(JsonPath.<List<?>>read(report.body(), "$.rows")).hasSize(2);

@@ -31,6 +31,13 @@ class DashboardController {
                     select coalesce(sum(e.amount), 0) as expense
                     from expense e join expense_category c on c.code = e.category
                     where not c.capital and e.occurred_on between :start and :today
+                ), lifetime as (
+                    select
+                        (select coalesce(sum(paid), 0) from bill_balance where cancelled_on is null) as collected,
+                        (select coalesce(sum(amount), 0) from expense where occurred_on <= :today)
+                        + (select coalesce(sum(m.purchase_price), 0) from machine m
+                            where not exists (select 1 from expense e where e.machine_id = m.id
+                                and e.category = 'MACHINE_PURCHASE' and e.occurred_on <= :today)) as costs
                 )
                 select (select count(*) from customer) as total_customers,
                     (select count(*) from customer where status = 'ACTIVE') as active_customers,
@@ -46,8 +53,10 @@ class DashboardController {
                     (select count(*) from service_record where status in ('PENDING','SCHEDULED','IN_PROGRESS')) as pending_services,
                     (select count(*) from complaint where status <> 'RESOLVED') as pending_complaints,
                     cash.collected as cash_this_month, costs.expense as operating_expenses,
-                    cash.collected - costs.expense as estimated_cash_result
-                from cash cross join costs
+                    cash.collected - costs.expense as estimated_cash_result,
+                    lifetime.collected as lifetime_collected, lifetime.costs as lifetime_costs,
+                    lifetime.collected - lifetime.costs as lifetime_profit
+                from cash cross join costs cross join lifetime
                 """).param("start", today.withDayOfMonth(1)).param("today", today).query(Summary.class).single();
     }
 
@@ -96,7 +105,8 @@ class DashboardController {
     record Summary(long totalCustomers, long activeCustomers, long totalMachines, long availableMachines,
             long rentedMachines, long maintenanceMachines, BigDecimal billedThisMonth, BigDecimal collectedForThisMonth,
             BigDecimal outstanding, long pendingServices, long pendingComplaints, BigDecimal cashThisMonth,
-            BigDecimal operatingExpenses, BigDecimal estimatedCashResult) {}
+            BigDecimal operatingExpenses, BigDecimal estimatedCashResult, BigDecimal lifetimeCollected,
+            BigDecimal lifetimeCosts, BigDecimal lifetimeProfit) {}
     record Trend(String month, BigDecimal billed, BigDecimal collected, BigDecimal cash, BigDecimal costs, long customers) {}
     record Slice(String name, BigDecimal value) {}
     record Charts(List<Trend> trend, List<Slice> stock, List<Slice> aging) {}

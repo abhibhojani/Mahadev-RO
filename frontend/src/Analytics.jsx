@@ -109,6 +109,11 @@ export function DashboardPanels({ summary }) {
   const activity = useRecords('/dashboard/activity')
   const paths = { customer: 'customers', rental: 'rentals', service: 'services', bill: 'bills', payment: 'payments' }
   return <>
+    {summary?.lifetimeProfit != null && <section className="panel record-section" aria-labelledby="lifetime-profit">
+      <h2 id="lifetime-profit">{t('lifetimeProfit')}</h2>
+      <strong className="text-2xl">{inr(summary.lifetimeProfit)}</strong>
+      <p>{t('lifetimePayments')}: {inr(summary.lifetimeCollected)} · {t('lifetimeCosts')}: {inr(summary.lifetimeCosts)}</p>
+    </section>}
     {summary && <section className="stat-grid record-section">
       {Object.entries(moneyMetrics).filter(([key]) => summary[key] != null).map(([key, path]) => <Link to={path} className="stat-card amount-card" key={key}>
         <span>{t(key)}</span><strong>{inr(summary[key])}</strong>

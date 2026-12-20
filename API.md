@@ -49,3 +49,5 @@ The same-origin client gets a session CSRF header from `GET /api/v1/auth/csrf` b
 | `GET /api/v1/dashboard/summary` | Returns customer counts, for example `{"totalCustomers":1,"activeCustomers":1}`. |
 
 The session expires after 30 minutes of inactivity. Five failed credential checks trigger a 15-minute lock for the single owner account. Passwords are stored as BCrypt hashes.
+
+The dashboard summary also returns `lifetimeCollected`, `lifetimeCosts`, and `lifetimeProfit`. The estimate subtracts expenses and machine purchase costs from net bill allocations. A linked machine purchase expense takes precedence over the inventory purchase price. The estimate excludes refundable deposits and unapplied advances.
