@@ -1,0 +1,21 @@
+package in.aquarent;
+
+import java.util.Map;
+import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+class HealthController {
+    private final JdbcClient jdbc;
+
+    HealthController(JdbcClient jdbc) {
+        this.jdbc = jdbc;
+    }
+
+    @GetMapping("/healthz")
+    Map<String, String> health() {
+        jdbc.sql("select 1").query(Integer.class).single();
+        return Map.of("status", "UP");
+    }
+}

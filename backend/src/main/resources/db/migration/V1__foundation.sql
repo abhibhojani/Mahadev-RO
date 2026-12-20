@@ -1,0 +1,18 @@
+CREATE TABLE app_user (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    username VARCHAR(80) NOT NULL UNIQUE,
+    password_hash VARCHAR(100) NOT NULL,
+    active BOOLEAN NOT NULL DEFAULT TRUE,
+    failed_login_count INTEGER NOT NULL DEFAULT 0,
+    locked_until TIMESTAMPTZ,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE business_settings (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    business_name VARCHAR(160) NOT NULL DEFAULT 'AquaRent',
+    timezone VARCHAR(80) NOT NULL DEFAULT 'Asia/Kolkata',
+    locale VARCHAR(10) NOT NULL DEFAULT 'en',
+    currency CHAR(3) NOT NULL DEFAULT 'INR',
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);

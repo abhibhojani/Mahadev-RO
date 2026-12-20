@@ -1,0 +1,22 @@
+services:
+  backend:
+    environment:
+      SESSION_COOKIE_SECURE: "true"
+  edge:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      AQUARENT_DOMAIN: ${AQUARENT_DOMAIN:?Set the public AquaRent domain}
+    depends_on:
+      frontend:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+volumes:
+  caddy_data:
+  caddy_config:
